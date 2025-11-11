@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Proposal for coaching.thehermethod</title>
+    
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 3. All Custom CSS (Proposal + Simulation) -->
+    <style>
+        /* --- Brand Color & Font Definitions --- */
+        :root {
+            --font-display: 'Poppins', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            
+            /* Color Palette */
+            --color-brand-dark-purple: #673AB7; /* Dark Purple */
+            --color-brand-light-purple: #D1C4E9; /* Soft Lavender */
+            --color-brand-lightest-lavender: #F8F7FA; /* Very light bg tint */
+            --color-text-dark: #212121;
+            --color-text-medium: #424242;
+            --color-text-light: #616161;
+            --color-bg-white: #FFFFFF;
+            --color-border-gray: #E0E0E0;
+        }
+
+        /* --- Base Proposal Styles --- */
+        body {
+            font-family: var(--font-inter);
+            background-color: var(--color-bg-white);
+            color: var(--color-text-medium);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+        
+        /* Custom heading class for the proposal */
+        .proposal-heading {
+            font-family: var(--font-display);
+            font-size: 3rem; /* text-5xl */
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+        }
+        
+        @media (min-width: 768px) {
+            .proposal-heading {
+                font-size: 4.5rem; /* md:text-7xl */
+            }
+        }
+        
+        .proposal-subheading {
+            font-family: var(--font-display);
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700;
+        }
+        
+        /* --- "Problem vs. Pro" Mockup --- */
+        .problem-vs-pro {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+        
+        @media (min-width: 768px) {
+            .problem-vs-pro {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .mockup-card {
+            border: 1px solid var(--color-border-gray);
+            border-radius: 1rem;
+            background-color: var(--color-bg-white);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+        
+        .mockup-header {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-border-gray);
+        }
+        
+        .mockup-header.current { background-color: #f9fafb; color: var(--color-text-light); }
+        .mockup-header.pro { background-color: var(--color-brand-dark-purple); color: #fff; }
+        
+        .mockup-body {
+            padding: 1.5rem;
+        }
+        
+        .linktree-mockup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            background-color: #fafafa;
+            border-radius: 0.5rem;
+            padding: 2rem 1rem;
+            border: 1px solid #eee;
+        }
+        
+        .linktree-profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--color-brand-light-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-brand-dark-purple);
+        }
+        
+        .linktree-link {
+            border: 2px solid var(--color-brand-dark-purple);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--color-brand-dark-purple);
+            background-color: #fff;
+            width: 100%;
+        }
+        
+        .pro-hub-mockup {
+            border-radius: 0.5rem;
+            background: linear-gradient(to right, #D1C4E9, #EDE7F6);
+            padding: 2.5rem 1.5rem;
+            color: white;
+            border: 1px solid var(--color-border-gray);
+        }
+        
+        .pro-hub-mockup .pro-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+        }
+        
+        .pro-hub-mockup .pro-nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-brand-dark-purple);
+        }
+        
+        .pro-hub-mockup .pro-nav-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--color-text-medium);
+        }
+        
+        .pro-hero-mockup h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-brand-dark-purple);
+            text-align: center;
+        }
+
+        /* --- Simulation Frame Styles --- */
+        .simulation-container {
+            border: 8px solid var(--color-brand-dark-purple);
+            border-radius: 1rem; /* rounded-2xl */
+            box-shadow: 0 20px 25px -5px rgba(103, 58, 183, 0.2), 0 10px 10px -5px rgba(103, 58, 183, 0.1);
+            overflow: hidden;
+            background-color: var(--color-bg-white);
+        }
+        
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: #f1f1f1; /* Light gray */
+            border-bottom: 1px solid var(--color-border-gray);
+        }
+        
+        .browser-dots { display: flex; gap: 0.5rem; }
+        .browser-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .browser-dot.red { background-color: #f87171; }
+        .browser-dot.yellow { background-color: #facc15; }
+        .browser-dot.green { background-color: #4ade80; }
+        
+        .browser-url {
+            flex-grow: 1;
+            background-color: #fff;
+            border: 1px solid var(--color-border-gray);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            margin: 0 1.5rem;
+            font-size: 0.875rem;
+            color: #333;
+            font-family: monospace;
+        }
+
+        #simulation-root {
+            height: 80vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: var(--color-brand-lightest-lavender);
+        }
+        
+        /* --- Core Coaching Simulation Styles --- */
+        .sim-app {
+            font-family: var(--font-inter);
+            color: var(--color-text-medium);
+            background-color: var(--color-brand-lightest-lavender);
+            animation: simFadeIn 0.5s ease-out;
+        }
+        
+        @keyframes simFadeIn { from { opacity: 0; } to: { opacity: 1; } }
+
+        .sim-heading-xl { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--color-text-dark); }
+        .sim-heading-lg { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; color: var(--color-text-dark); }
+        .sim-heading-md { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-text-dark); }
+
+        /* Simulation Navbar */
+        .sim-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border-gray);
+        }
+        
+        .sim-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+        
+        .sim-logo-accent { color: var(--color-brand-dark-purple); }
+        
+        .sim-nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-medium);
+            transition: color 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .sim-nav-link:hover { color: var(--color-brand-dark-purple); }
+        
+        .sim-cart-button { position: relative; cursor: pointer; }
+        .sim-cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--color-brand-dark-purple);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Simulation Buttons */
+        .sim-btn {
+            font-family: var(--font-inter);
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        
+        .sim-btn-primary {
+            background-color: var(--color-brand-dark-purple);
+            color: var(--color-bg-white);
+            border-color: var(--color-brand-dark-purple);
+        }
+        
+        .sim-btn-primary:hover {
+            background-color: #512DA8; /* Darker Purple */
+            border-color: #512DA8;
+        }
+        
+        .sim-btn-outline {
+            background-color: transparent;
+            color: var(--color-brand-dark-purple);
+            border-color: var(--color-brand-dark-purple);
+        }
+        
+        .sim-btn-outline:hover {
+            background-color: rgba(103, 58, 183, 0.05);
+        }
+        
+        /* --- Simulation Form Styles --- */
+        .sim-form-label {
+            display: block;
+            text-sm-font-medium;
+            color: var(--color-text-dark);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+        
+        .sim-form-input, .sim-form-select, .sim-form-textarea {
+            width: 100%;
+            border: 1px solid var(--color-border-gray);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-inter);
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-white);
+        }
+        
+        .sim-form-input:focus, .sim-form-select:focus, .sim-form-textarea:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            border-color: var(--color-brand-dark-purple);
+            box-shadow: 0 0 0 2px rgba(103, 58, 183, 0.1);
+        }
+        
+        /* --- Simulation Booking Engine --- */
+        .sim-form-step { display: none; }
+        .sim-form-step.active { display: block; animation: simFadeIn 0.3s ease-out; }
+        
+        .sim-booking-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 500px;
+            margin: 2.5rem auto;
+        }
+        .sim-progress-step {
+            text-align: center;
+            flex-grow: 1;
+        }
+        .sim-progress-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem auto;
+            font-weight: 600;
+            border: 2px solid var(--color-border-gray);
+            color: var(--color-text-light);
+            background-color: var(--color-bg-white);
+        }
+        .sim-progress-line {
+            flex-grow: 2;
+            height: 2px;
+            background-color: var(--color-border-gray);
+            margin-bottom: 1.25rem;
+        }
+        .sim-progress-step.active .sim-progress-dot {
+            background-color: var(--color-brand-dark-purple);
+            border-color: var(--color-brand-dark-purple);
+            color: var(--color-bg-white);
+        }
+        .sim-progress-step.active .sim-progress-label {
+            color: var(--color-brand-dark-purple);
+            font-weight: 600;
+        }
+        .sim-progress-step.active + .sim-progress-line {
+            background-color: var(--color-brand-dark-purple);
+        }
+        .sim-progress-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+        
+        .sim-date-picker, .sim-time-picker {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .sim-date-picker { grid-template-columns: repeat(4, 1fr); }
+            .sim-time-picker { grid-template-columns: repeat(4, 1fr); }
+        }
+        
+        .sim-date-slot, .sim-time-slot {
+            border: 2px solid var(--color-border-gray);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: var(--color-bg-white);
+        }
+        .sim-date-slot:hover, .sim-time-slot:hover { border-color: var(--color-brand-dark-purple); }
+        .sim-date-slot.selected, .sim-time-slot.selected {
+            background-color: var(--color-brand-dark-purple);
+            color: #fff;
+            border-color: var(--color-brand-dark-purple);
+        }
+        
+        .sim-summary-box {
+            background-color: var(--color-bg-white);
+            border: 1px solid var(--color-border-gray);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        /* --- Simulation Footer --- */
+        .sim-footer {
+            background-color: var(--color-bg-white);
+            border-top: 1px solid var(--color-border-gray);
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        /* --- Simulation E-comm Cart --- */
+        .sim-cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid var(--color-border-gray);
+        }
+
+        /* --- Proposal Pricing Table --- */
+        .pricing-card {
+            border: 1px solid var(--color-border-gray);
+            border-radius: 1rem; /* rounded-2xl */
+            padding: 2.5rem;
+            background-color: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pricing-card-highlight {
+            border: 2px solid var(--color-brand-dark-purple);
+            background-color: var(--color-brand-lightest-lavender);
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(103, 58, 183, 0.1), 0 10px 10px -5px rgba(103, 58, 183, 0.04);
+        }
+        
+        .highlight-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-brand-dark-purple);
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px; /* rounded-full */
+            font-family: var(--font-inter);
+        }
+
+        .pricing-feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+        
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--color-text-medium);
+        }
+        
+        .pricing-feature svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-brand-dark-purple);
+            flex-shrink: 0;
+        }
+        
+        /* --- Proposal Final CTA Button --- */
+        .cta-button {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 1.25rem 3rem;
+            background-color: var(--color-brand-dark-purple);
+            color: #fff;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: #512DA8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(103, 58, 183, 0.1), 0 4px 6px -2px rgba(103, 58, 183, 0.05);
+        }
+    </style>
+</head>
+
+<body class="bg-bg-white text-text-medium">
+
+    <!-- 
+      SECTION 1: THE HERO
+    -->
+    <section class="py-24 md:py-32 bg-bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="proposal-heading mb-6">
+                Hi. We're Jetweb Labs.
+            </h1>
+            <p class="text-lg md:text-xl text-text-medium max-w-2xl mx-auto">
+                Here is the interactive proposal on how to upgrade your brand from Linktree and WordPress.com to a high-authority, automated coaching platform.
+            </p>
+        </div>
+    </section>
+
+    <!-- 
+      SECTION 2: THE "PROBLEM" (VISUALIZED)
+    -->
+    <section class="py-24 md:py-32" style="background-color: #FAFAFA; border-top: 1px solid var(--color-border-gray); border-bottom: 1px solid var(--color-border-gray);">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="proposal-subheading mb-4">The Brand Authority Gap</h2>
+                <p class="text-lg text-text-medium mb-12">
+                    A professional coach needs a professional platform. Generic tools create friction and signal "hobbyist" to high-value clients. A custom hub builds trust and automates your business.
+                p>
+            </div>
+            
+            <!-- Problem vs. Pro Mockup -->
+            <div class="problem-vs-pro">
+                <!-- Current Setup Mockup -->
+                <div class="mockup-card">
+                    <div class="mockup-header current">Your Current Setup</div>
+                    <div class="mockup-body">
+                        <div class="linktree-mockup">
+                            <div class="linktree-profile-pic">HM</div>
+                            <h3 class="text-xl font-bold">@coaching.thehermethod</h3>
+                            <div class="linktree-link">Free Strategy Call</div>
+                            <div class="linktree-link">1:1 Coaching (Apply)</div>
+                            <div class="linktree-link">Free WordPress Blog</div>
+                        </div>
+                        <p class="text-xs text-text-light text-center mt-4">
+                            Clients are forced to a generic list, then to a separate, free-looking blog, with no cohesive brand or automated funnel.
+                        </p>
+                    </div>
+                </div>
+                
+                  <!-- Pro Platform Mockup -->
+                <div class="mockup-card">
+                    <div class="mockup-header pro">Your New "Coaching Hub"</div>
+                    <div class="mockup-body">
+                        <div class="pro-hub-mockup">
+                            <div class="pro-nav">
+                                <span class="pro-nav-logo">The Her Method</span>
+                                <div class="pro-nav-links">
+                                    <span>Home</span>
+                                    <span>About</span>
+                                    <span>Coaching</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <h3 class="pro-hero-mockup h3">Empower Your Mind. Transform Your Life.</h3>
+                                <div class="sim-btn sim-btn-primary w-full text-center mt-6">Book Your Free Call</div>
+                            </div>
+                        </div>
+                         <p class="text-xs text-text-light text-center mt-4">
+                            A single, professional, and branded "home" that builds immediate authority and guides every visitor to a clear call-to-action.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- 
+      SECTION 3: YOUR NEW "COACHING HUB" (THE SOLUTION)
+    -->
+    <section class="py-24 md:py-32 bg-bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="proposal-subheading mb-4">Your New "Coaching Hub"</h2>
+                <p class="text-lg text-text-medium mb-12">
+                    We propose an empowering, clean, and professional platform that automates your client intake. It's designed to build trust and convert visitors into clients, seamlessly.
+                    <br><br>
+                    <strong class="text-text-dark">We built an interactive simulation for you.</strong>
+                    <br>
+                    The killer feature is the <strong class="text-text-dark">"Book Your Free Strategy Call"</strong> engine. Please try it.
+                </p>
+            </div>
+            
+            <!-- The Simulation Frame -->
+            <div id="simulation-container" class="simulation-container max-w-7xl mx-auto">
+                <!-- Browser Bar -->
+                <div class="browser-bar">
+                    <div class="browser-dots">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                    </div>
+                    <div class="browser-url">
+                        https://thehermethod.com
+                    </div>
+                </div>
+                
+                <!-- Simulation App Root -->
+                <div id="simulation-root">
+                    <!-- Loading... -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+      SECTION 4: THE INVESTMENT (THE PRICING)
+    -->
+    <section class="py-24 md:py-32" style="background-color: #FAFAFA; border-top: 1px solid var(--color-border-gray);">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="proposal-subheading mb-4">The Investment</h2>
+                <p class="text-lg text-text-medium mb-16">
+                    A simple, one-time investment to build your platform. No subscriptions, no hidden fees.
+                </p>
+            </div>
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            
+                <!-- Plan 1: Starter -->
+                <div class="pricing-card">
+                    <div>
+                        <h3 class="text-2xl font-bold font-display mb-2">Starter</h3>
+                        <p class="text-text-medium mb-4">A "Pro Link-in-Bio" page.</p>
+                        <div class="text-4xl font-extrabold font-display mb-6">
+                            ₹3,999
+                        </div>
+                    </div>
+                    <ul class="pricing-feature-list">
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            1-Page Professional Landing Page
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Branded Links (replaces Linktree)
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Simple Contact Form
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Custom Domain Setup
+                        </li>
+                    </ul>
+                    <a href="#" class="mt-8 sim-btn sim-btn-outline w-full" onclick="event.preventDefault()">Select Starter</a>
+                </div>
+                
+                <!-- Plan 2: Pro Coach (HIGHLIGHTED) -->
+                <div class="pricing-card pricing-card-highlight">
+                    <div class="highlight-badge">Our Recommendation</div>
+                    <div>
+                        <h3 class="text-2xl font-bold font-display mb-2">Pro Coach</h3>
+                        <p class="mb-4" style="color: var(--color-brand-dark-purple);">The "Coaching Hub" you just used.</p>
+                        <div class="text-4xl font-extrabold font-display mb-6">
+                            ₹14,999
+                        </div>
+                    </div>
+                    <ul class="pricing-feature-list">
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            <strong style="color: var(--color-text-dark);">Everything in the Simulation</strong>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Full Multi-Page Website
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            <strong style="color: var(--color-text-dark);">Automated Booking Engine</strong>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Client Application Forms
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Simple Product/E-book Sales
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Simple Admin Panel
+                        </li>
+                    </ul>
+                    <a href="#" class="mt-8 sim-btn sim-btn-primary w-full" onclick="event.preventDefault()">Get Started with Pro</a>
+                </div>
+                
+                <!-- Plan 3: Growth Partner -->
+                <div class="pricing-card">
+                    <div>
+                        <h3 class="text-2xl font-bold font-display mb-2">Growth Partner</h3>
+                        <p class="text-text-medium mb-4">The full solution, plus marketing.</p>
+                        <div class="text-4xl font-extrabold font-display mb-6">
+                            ₹29,999
+                        </div>
+                    </div>
+                    <ul class="pricing-feature-list">
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            <strong style="color: var(--color-text-dark);">Everything in Pro Coach</strong>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Full E-commerce for Courses
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Blog & SEO Setup
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Newsletter Integration
+                        </li>
+                        <li class="pricing-feature">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Monthly Strategy Call
+                        </li>
+                    </ul>
+                    <a href="#" class="mt-8 sim-btn sim-btn-outline w-full" onclick="event.preventDefault()">Select Growth</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+  <!-- 
+      SECTION 5: THE FINAL CTA
+    -->
+    <section class="py-24 md:py-32 bg-bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="proposal-subheading mb-4">If this vision aligns, let's talk.</h2>
+            <p class="text-lg md:text-xl text-text-medium max-w-2xl mx-auto mb-12">
+                The next step is a simple, 15-minute call to discuss this proposal, answer your questions, and set a launch date for your new platform.
+            </p>
+            <a href="https://calendly.com" target="_blank" rel="noopener noreferrer" class="cta-button">
+                Book 15-Min Call with CEO, Jay
+            </a>
+        </div>
+    </section>
+
+    <!-- 
+      PROPOSAL FOOTER
+    -->
+    <footer class="py-12 bg-bg-white border-t border-border-gray">
+        <div class="max-w-7xl mx-auto px-6 text-center text-text-light text-sm">
+            <p>&copy; 2025 Jetweb Labs. A confidential proposal prepared for coaching.thehermethod.</p>
+        </div>
+    </footer>
+    
+
+    <!-- 
+    ====================================================================
+    ||                                                                ||
+    ||          COACHING HUB SIMULATION JAVASCRIPT                    ||
+    ||          (Rebuilt for coaching.thehermethod)                   ||
+    ||                                                                ||
+    ====================================================================
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. MOCK DATABASE ---
+            
+            const db = {
+                // Mock dates for today (Nov 11, 2025) onwards
+                dates: [
+                    { date: 'Nov 12', day: 'Wed' },
+                    { date: 'Nov 13', day: 'Thu' },
+                    { date: 'Nov 14', day: 'Fri' },
+                    { date: 'Nov 17', day: 'Mon' },
+                    { date: 'Nov 18', day: 'Tue' },
+                    { date: 'Nov 19', day: 'Wed' }
+                ],
+                timeSlots: [
+                    '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
+                    '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM'
+                ],
+                product: { 
+                    id: 'p1',
+                    name: 'The 4-Week "Her Method" Training Plan',
+                    price: 4999, 
+                    image: 'https://placehold.co/600x400/D1C4E9/673AB7?text=4-Week+Plan&font=poppins',
+                    description: 'This is the foundational 4-week training plan designed to help you build strength, gain confidence, and establish a sustainable routine. You will get instant access to the digital download, including workout splits, exercise guides, and mindset prompts.'
+                }
+            };
+            
+            // --- 2. APPLICATION STATE ---
+            
+            const simState = {
+                currentView: 'home', // home, bookCall, apply, productDetail, cart, checkout, bookSuccess, applySuccess, orderSuccess
+                cart: [], // Array of { id, name, price, image, quantity }
+                bookingForm: {
+                    step: 1, // 1: date, 2: time, 3: details
+                    service: 'Free Strategy Call',
+                    date: null, // string
+                    time: null, // string
+                    name: '',
+                    email: ''
+                },
+                applicationForm: {
+                    name: '',
+                    email: '',
+                    goal: '',
+                    challenge: ''
+                }
+            };
+            
+            // --- 3. STATE MANAGEMENT / CART LOGIC ---
+            
+            const formatCurrency = (amount) => `₹${amount.toLocaleString('en-IN')}`;
+
+            const addToCart = (item) => {
+                const existingItem = simState.cart.find(i => i.id === item.id);
+                if (existingItem) {
+                    existingItem.quantity += item.quantity;
+                } else {
+                    simState.cart.push(item);
+                }
+                showToast(`${item.name} added to cart!`);
+                renderSimulation();
+            };
+            
+            const removeFromCart = (id) => {
+                simState.cart = simState.cart.filter(i => i.id !== id);
+                renderSimulation();
+            };
+            
+            const getCartCount = () => {
+                return simState.cart.reduce((total, item) => total + item.quantity, 0);
+            };
+            
+            const getCartSubtotal = () => {
+                return simState.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            };
+
+            // --- 4. NAVIGATION ---
+            
+            const navigateTo = (view, data = null) => {
+                simState.currentView = view;
+                
+                if (view === 'bookCall') {
+                    simState.bookingForm = {
+                        step: 1,
+                        service: 'Free Strategy Call',
+                        date: null,
+                        time: null,
+                        name: '',
+                        email: ''
+                    };
+                }
+                
+                if (view === 'apply') {
+                    simState.applicationForm = { name: '', email: '', goal: '', challenge: '' };
+                }
+                
+                renderSimulation();
+                document.getElementById('simulation-root').scrollTop = 0;
+            };
+            
+            
+            // --- 5. HTML TEMPLATE GENERATORS ---
+            
+            const getSimNavbarHTML = () => {
+                return `
+                    <nav class="sim-navbar w-full">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex justify-between items-center h-20">
+                                <!-- Logo -->
+                                <div class="flex-shrink-0 flex items-center">
+                                    <a href="#" class="sim-logo sim-nav-link" data-view="home">
+                                        The Her Method<span class="sim-logo-accent">.</span>
+                                    </a>
+                                </div>
+                                
+                                <!-- Links -->
+                                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                                    <a href="#" class="sim-nav-link" data-view="home">Home</a>
+                                    <a href="#" class="sim-nav-link" data-view="apply">1:1 Coaching</a>
+                                    <a href="#" class="sim-nav-link" data-view="productDetail">4-Week Plan</a>
+                                    <a href="#" class="sim-nav-link" data-view="home">About</a>
+                                </div>
+                                
+                                <!-- CTA & Cart -->
+                                <div class="flex items-center gap-4">
+                                    <a href="#" class="hidden sm:block sim-btn sim-btn-primary sim-nav-link" data-view="bookCall">Book Free Call</a>
+                                    <button class="sim-cart-button p-2 rounded-full text-text-medium hover:text-text-dark" data-view="cart">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                                        </svg>
+                                        <span class="sim-cart-count">${getCartCount()}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                `;
+            };
+            
+            const getSimFooterHTML = () => {
+                return `
+                    <footer class="sim-footer">
+                        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+                            <div>
+                                <h4 class="font-display text-lg font-semibold text-text-dark mb-4">The Her Method</h4>
+                                <p>Empower Your Mind. Transform Your Life.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-semibold text-text-dark mb-4">Work With Me</h4>
+                                <ul class="space-y-2">
+                                    <li><a href="#" class="hover:text-text-dark sim-nav-link" data-view="apply">1:1 Coaching</a></li>
+                                    <li><a href="#" class="hover:text-text-dark sim-nav-link" data-view="bookCall">Free Strategy Call</a></li>
+                                    <li><a href="#" class="hover:text-text-dark sim-nav-link" data-view="productDetail">4-Week Plan</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-semibold text-text-dark mb-4">Socials</h4>
+                                <ul class="space-y-2">
+                                    <li><a href="#" class="hover:text-text-dark">Instagram</a></li>
+                                    <li><a href="#" class="hover:text-text-dark">TikTok</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-semibold text-text-dark mb-4">Legal</h4>
+                                <p>This is a simulation for proposal purposes by Jetweb Labs.</p>
+                            </div>
+                        </div>
+                        <div class="text-center mt-12 pt-8 border-t border-border-gray">
+                            <p>&copy; 2025 The Her Method. All rights reserved.</p>
+                        </div>
+                    </footer>
+                `;
+            };
+
+            const getSimHomeHTML = () => {
+                return `
+                    <div class="sim-app">
+                        <!-- Hero Section -->
+                        <div class="bg-bg-white">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <h1 class="sim-heading-xl mb-6">Stop Guessing. Start Transforming.</h1>
+                                    <p class="text-lg text-text-medium max-w-lg mb-8">
+                                        As a professional coach, I give you the tools and accountability to break patterns, build confidence, and create a life you are genuinely excited about.
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-4">
+                                        <a href="#" class="sim-btn sim-btn-primary sim-nav-link" data-view="bookCall">Book Your Free Call</a>
+                                        <a href="#" class="sim-btn sim-btn-outline sim-nav-link" data-view="apply">Apply for 1:1 Coaching</a>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center">
+                                    <img src="https://placehold.co/400x500/D1C4E9/673AB7?text=The+Her+Method&font=poppins"
+                                         alt="Coach" class="rounded-xl shadow-lg w-full max-w-sm"
+                                         style="border: 2px solid var(--color-bg-white);">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA Blocks -->
+                        <div class="bg-brand-lightest-lavender py-24">
+                            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
+                                <!-- 1:1 Coaching -->
+                                <div class="bg-white p-10 rounded-xl shadow-sm border border-border-gray">
+                                    <h2 class="sim-heading-lg mb-4">1:1 Coaching</h2>
+                                    <p class="text-text-medium mb-6">
+                                        Ready for deep, personalized transformation? My 1:1 coaching spots are by application only.
+                                    </p>
+                                    <a href="#" class="sim-btn sim-btn-primary sim-nav-link" data-view="apply">Apply Now</a>
+                                </div>
+                                <!-- 4-Week Plan -->
+                                <div class="bg-white p-10 rounded-xl shadow-sm border border-border-gray">
+                                    <h2 class="sim-heading-lg mb-4">4-Week Training Plan</h2>
+                                    <p class="text-text-medium mb-6">
+                                        My best-selling digital plan to help you build a foundational routine. Instant access.
+                                    </p>
+                                    <a href="#" class="sim-btn sim-btn-outline sim-nav-link" data-view="productDetail">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            const getSimBookCallHTML = () => {
+                const step = simState.bookingForm.step;
+                const form = simState.bookingForm;
+
+                // --- Progress Bar ---
+                const getProgressBar = () => `
+                    <div class="sim-booking-progress">
+                        <div class="sim-progress-step ${step >= 1 ? 'active' : ''}">
+                            <div class="sim-progress-dot">1</div>
+                            <div class="sim-progress-label">Date</div>
+                        </div>
+                        <div class="sim-progress-line ${step >= 2 ? 'bg-purple-600' : ''}"></div>
+                        <div class="sim-progress-step ${step >= 2 ? 'active' : ''}">
+                            <div class="sim-progress-dot">2</div>
+                            <div class="sim-progress-label">Time</div>
+                        </div>
+                        <div class="sim-progress-line ${step >= 3 ? 'bg-purple-600' : ''}"></div>
+                        <div class="sim-progress-step ${step >= 3 ? 'active' : ''}">
+                            <div class="sim-progress-dot">3</div>
+                            <div class="sim-progress-label">Details</div>
+                        </div>
+                    </div>
+                `;
+
+                // --- Step 1: Date ---
+                const datesHTML = db.dates.map(d => `
+                    <div class="sim-date-slot ${form.date === d.date ? 'selected' : ''}" data-action="book-date" data-date="${d.date}">
+                        <span class="block font-bold text-lg">${d.date}</span>
+                        <span class="block text-sm text-gray-500">${d.day}</span>
+                    </div>
+                `).join('');
+                
+                // --- Step 2: Time ---
+                const timeSlotsHTML = db.timeSlots.map(t => `
+                    <div class="sim-time-slot ${form.time === t ? 'selected' : ''}" data-action="book-time" data-time="${t}">
+                        ${t}
+                    </div>
+                `).join('');
+                
+                // --- Step 3: Details ---
+                const detailsHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="sim-form-label" for="form-name">Full Name</label>
+                                <input type="text" id="form-name" class="sim-form-input" placeholder="Your Name" value="${form.name}">
+                            </div>
+                            <div>
+                                <label class="sim-form-label" for="form-email">Email Address</label>
+                                <input type="email" id="form-email" class="sim-form-input" placeholder="you@example.com" value="${form.email}">
+                            </div>
+                        </div>
+                        <div class="sim-summary-box space-y-4">
+                            <h3 class="sim-heading-md mb-4">Booking Summary</h3>
+                            <div class="flex justify-between py-2 border-b border-border-gray">
+                                <span class="text-text-light">Service:</span>
+                                <span class="font-semibold text-text-dark">${form.service}</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-border-gray">
+                                <span class="text-text-light">Date:</span>
+                                <span class="font-semibold text-text-dark">${form.date || 'N/A'}</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-border-gray">
+                                <span class="text-text-light">Time:</span>
+                                <span class="font-semibold text-text-dark">${form.time || 'N/A'}</span>
+                            </div>
+                            <div class="flex justify-between pt-4 text-lg">
+                                <span class="font-bold text-text-dark">Total:</span>
+                                <span class="font-bold text-text-dark">Free</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                            <h1 class="sim-heading-lg text-center mb-4">Book Your Free Strategy Call</h1>
+                            <p class="text-center text-text-medium text-lg mb-8">This is a 15-minute, no-obligation call to see if we're a good fit.</p>
+                            
+                            ${getProgressBar()}
+                            
+                            <!-- Step Content -->
+                            <div class="mt-12 bg-white p-8 md:p-12 rounded-xl shadow-sm border border-border-gray">
+                                <div id="form-step-1" class="sim-form-step ${step === 1 ? 'active' : ''}">
+                                    <h2 class="sim-heading-md text-center mb-8">1. Select a Date</h2>
+                                    <div class="sim-date-picker max-w-lg mx-auto">
+                                        ${datesHTML}
+                                    </div>
+                                </div>
+                                
+                                <div id="form-step-2" class="sim-form-step ${step === 2 ? 'active' : ''}">
+                                    <h2 class="sim-heading-md text-center mb-8">2. Select a Time</h2>
+                                    <p class="text-center text-text-light mb-6">Showing available times for <strong class="text-text-dark">${form.date || ''}</strong></p>
+                                    <div class="sim-time-picker max-w-lg mx-auto">
+                                        ${timeSlotsHTML}
+                                    </div>
+                                </div>
+                                
+                                <div id="form-step-3" class="sim-form-step ${step === 3 ? 'active' : ''}">
+                                    <h2 class="sim-heading-md text-center mb-8">3. Your Details</h2>
+                                    ${detailsHTML}
+                                </div>
+                            </div>
+                            
+                            <!-- Navigation -->
+                            <div class="mt-12 pt-6 flex justify-between items-center">
+                                <div>
+                                    ${step > 1 ? `<button class="sim-btn sim-btn-outline" data-action="book-prev">Back</button>` : ''}
+                                </div>
+                                <div>
+                                    ${step === 3 ? `<button class="sim-btn sim-btn-primary" data-action="book-submit">Confirm Booking</button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            const getSimApplyHTML = () => {
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                            <h1 class="sim-heading-lg text-center mb-4">Apply for 1:1 Coaching</h1>
+                            <p class="text-center text-text-medium text-lg mb-12">
+                                My 1:1 coaching is a high-touch, 3-month commitment. Please fill out this short application so I can understand your goals.
+                            </p>
+                            
+                            <div class="bg-white p-8 md:p-12 rounded-xl shadow-sm border border-border-gray space-y-6">
+                                <div>
+                                    <label class="sim-form-label" for="apply-name">Full Name</label>
+                                    <input type="text" id="apply-name" class="sim-form-input" placeholder="Your Name">
+                                </div>
+                                <div>
+                                    <label class="sim-form-label" for="apply-email">Email Address</label>
+                                    <input type="email" id="apply-email" class="sim-form-input" placeholder="you@example.com">
+                                </div>
+                                <div>
+                                    <label class="sim-form-label" for="apply-goal">What is your #1 goal right now?</label>
+                                    <textarea id="apply-goal" class="sim-form-textarea" rows="4" placeholder="e.g., To feel more confident in my body, to stop self-sabotaging..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="sim-form-label" for="apply-challenge">What is your biggest challenge holding you back?</label>
+                                    <textarea id="apply-challenge" class="sim-form-textarea" rows="4" placeholder="e.g., I lack motivation, I'm too busy, I don't know where to start..."></textarea>
+                                </div>
+                                <div class="pt-4">
+                                    <button class="sim-btn sim-btn-primary w-full" data-action="apply-submit">
+                                        Submit Application (Simulated)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+          const getSimProductDetailHTML = () => {
+                const product = db.product;
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+                            <div class="grid md:grid-cols-2 gap-12 items-start">
+                                <!-- Image -->
+                                <div>
+                                    <img src="${product.image}" alt="${product.name}" class="w-full h-auto object-cover rounded-xl border border-border-gray">
+                                </div>
+                                
+                                <!-- Info -->
+                                <div class="pt-4">
+                                    <h1 class="sim-heading-lg mb-4">${product.name}</h1>
+                                    <p class="text-3xl font-display text-text-dark mb-6">${formatCurrency(product.price)}</p>
+                                    <p class="text-text-medium text-base leading-relaxed mb-8">${product.description}</p>
+                                    
+                                    <button class="sim-btn sim-btn-primary w-full md:w-auto" data-action="add-to-cart" data-product-id="${product.id}">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            const getSimCartHTML = () => {
+                if (simState.cart.length === 0) {
+                    return `
+                        <div class="sim-app">
+                            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-24 h-24 mx-auto text-gray-300 mb-6">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                                </svg>
+                                <h1 class="sim-heading-lg mb-4">Your Cart is Empty</h1>
+                                <a href="#" class="sim-btn sim-btn-primary sim-nav-link" data-view="home">Continue Shopping</a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const subtotal = getCartSubtotal();
+                const cartItemsHTML = simState.cart.map(item => `
+                    <div class="flex gap-4 py-6 border-b border-border-gray">
+                        <img src="${item.image}" alt="${item.name}" class="sim-cart-item-img">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-text-dark mb-1">${item.name}</h3>
+                            <p class="text-text-light text-sm mb-2">${formatCurrency(item.price)}</p>
+                            <span class="text-sm">Qty: ${item.quantity}</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-lg font-semibold text-text-dark mb-2">${formatCurrency(item.price * item.quantity)}</p>
+                            <button class="text-sm text-red-600 hover:text-red-800" data-action="remove-from-cart" data-id="${item.id}">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                            <h1 class="sim-heading-lg text-center mb-12">Your Shopping Cart</h1>
+                            <div class="grid lg:grid-cols-3 gap-12 items-start">
+                                <div class="lg:col-span-2 bg-white p-8 rounded-xl shadow-sm border border-border-gray">
+                                    ${cartItemsHTML}
+                                </div>
+                                <div class="sim-summary-box lg:sticky top-24">
+                                    <h2 class="text-2xl font-display font-bold text-text-dark mb-6">Order Summary</h2>
+                                    <div class="space-y-4">
+                                        <div class="flex justify-between">
+                                            <span class="text-text-light">Subtotal</span>
+                                            <span class="font-semibold text-text-dark">${formatCurrency(subtotal)}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-text-light">Delivery</span>
+                                            <span class="font-semibold text-text-dark">Instant Digital</span>
+                                        </div>
+                                        <div class="flex justify-between text-lg font-bold text-text-dark pt-4 border-t border-border-gray">
+                                            <span>Total</span>
+                                            <span>${formatCurrency(subtotal)}</span>
+                                        </div>
+                                    </div>
+                                    <button class="sim-btn sim-btn-primary w-full mt-8" data-view="checkout">
+                                        Proceed to Checkout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+          const getSimCheckoutHTML = () => {
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                            <h1 class="sim-heading-lg text-center mb-12">Checkout</h1>
+                            <div class="bg-purple-50 border border-purple-200 text-purple-800 p-6 rounded-xl mb-12 max-w-3xl mx-auto" style="background-color: #F3E5F5; border-color: var(--color-brand-light-purple); color: var(--color-brand-dark-purple);">
+                                <h3 class="font-display font-bold text-xl mb-2">This is a Simulation</h3>
+                                <p>This checkout is for demonstration purposes only. No real data is collected.</p>
+                            </div>
+                            
+                            <div class="grid lg:grid-cols-3 gap-12 items-start">
+                                <div class="lg:col-span-2 space-y-6 bg-white p-8 rounded-xl shadow-sm border border-border-gray">
+                                    <div>
+                                        <h2 class="text-2xl font-display font-bold text-text-dark mb-6">Contact & Payment</h2>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                            <div><label class="sim-form-label">First Name</label><input type="text" class="sim-form-input" placeholder="First Name"></div>
+                                            <div><label class="sim-form-label">Last Name</label><input type="text" class="sim-form-input" placeholder="Last Name"></div>
+                                            <div class="sm:col-span-2"><label class="sim-form-label">Email</label><input type="email" class="sim-form-input" placeholder="you@example.com"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sim-summary-box lg:sticky top-24">
+                                    <h2 class="text-2xl font-display font-bold text-text-dark mb-6">Your Order</h2>
+                                    ${simState.cart.map(item => `
+                                        <div class="flex justify-between items-center py-2 border-b border-border-gray">
+                                            <p class="font-semibold text-sm text-text-dark">${item.name} <span class="text-text-light">x ${item.quantity}</span></p>
+                                            <p class="font-semibold text-sm text-text-dark">${formatCurrency(item.price * item.quantity)}</p>
+                                        </div>
+                                    `).join('')}
+                                    <div class="flex justify-between text-lg font-bold text-text-dark pt-4 mt-4 border-t border-border-gray">
+                                        <span>Total</span>
+                                        <span>${formatCurrency(getCartSubtotal())}</span>
+                                    </div>
+                                    <button class="sim-btn sim-btn-primary w-full mt-8" data-action="place-order">
+                                        Place Order (Simulate)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            const getSimSuccessHTML = (type) => {
+                let icon, title, message;
+                
+                if (type === 'bookSuccess') {
+                    icon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-24 h-24 mx-auto text-green-500 mb-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`;
+                    title = "You're Booked! (Simulation)";
+                    message = `Thank you, ${simState.bookingForm.name || 'friend'}. A (simulated) confirmation for your 
+                                <strong>Free Strategy Call</strong> on 
+                                <strong>${simState.bookingForm.date} at ${simState.bookingForm.time}</strong> has been sent to 
+                                <strong>${simState.bookingForm.email || 'your email'}</strong>.`;
+                } else if (type === 'applySuccess') {
+                    icon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-24 h-24 mx-auto text-purple-600" style="color: var(--color-brand-dark-purple);"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>`;
+                    title = "Application Sent!";
+                    message = `Thank you for applying! We've received your (simulated) application and will review it. You'll hear back at 
+                                <strong>${simState.applicationForm.email || 'your email'}</strong> within 48 hours.`;
+                } else if (type === 'orderSuccess') {
+                    icon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-24 h-24 mx-auto text-green-500 mb-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`;
+                    title = "Purchase Complete! (Simulation)";
+                    message = `Your simulated order for the <strong>${db.product.name}</strong> is complete. A download link would be sent to your email.`;
+                }
+                
+                return `
+                    <div class="sim-app">
+                        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+                            ${icon}
+                            <h1 class="sim-heading-lg mb-4">${title}</h1>
+                            <p class="text-lg mb-8 text-text-medium">${message}</p>
+                            <a href="#" class="sim-btn sim-btn-primary sim-nav-link" data-view="home">Back to Home</a>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            // --- 6. TOAST NOTIFICATION ---
+            
+            const showToast = (message) => {
+                let toast = document.createElement('div');
+                toast.className = 'fixed top-24 right-4 z-[100] px-6 py-3 rounded-lg shadow-lg';
+                toast.style.backgroundColor = 'var(--color-brand-dark-purple)';
+                toast.style.color = 'white';
+                toast.style.fontFamily = 'var(--font-inter)';
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transition = 'opacity 0.5s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 500);
+                }, 2500);
+            };
+
+            // --- 7. EVENT LISTENER ATTACHMENT ---
+            
+            const attachSimEventListeners = () => {
+                const root = document.getElementById('simulation-root');
+                if (!root) return;
+                
+                // --- Global Nav & Links ---
+                root.querySelectorAll('.sim-nav-link').forEach(el => {
+                    el.addEventListener('click', (e) => { e.preventDefault(); navigateTo(e.currentTarget.dataset.view); });
+                });
+                root.querySelectorAll('.sim-cart-button').forEach(el => {
+                    el.addEventListener('click', (e) => { e.preventDefault(); navigateTo('cart'); });
+                });
+                 // --- Booking Engine ---
+                root.querySelectorAll('[data-action="book-date"]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        simState.bookingForm.date = e.currentTarget.dataset.date;
+                        simState.bookingForm.step = 2;
+                        renderSimulation();
+                    });
+                });
+                root.querySelectorAll('[data-action="book-time"]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        simState.bookingForm.time = e.currentTarget.dataset.time;
+                        simState.bookingForm.step = 3;
+                        renderSimulation();
+                    });
+                });
+                root.querySelector('[data-action="book-prev"]')?.addEventListener('click', () => {
+                    if (simState.bookingForm.step > 1) {
+                        simState.bookingForm.step--;
+                        renderSimulation();
+                    }
+                });
+                root.querySelector('[data-action="book-submit"]')?.addEventListener('click', () => {
+                    simState.bookingForm.name = root.querySelector('#form-name')?.value || 'Friend';
+                    simState.bookingForm.email = root.querySelector('#form-email')?.value || 'your email';
+                    navigateTo('bookSuccess');
+                });
+                
+                // --- Application Form ---
+                root.querySelector('[data-action="apply-submit"]')?.addEventListener('click', () => {
+                    simState.applicationForm.email = root.querySelector('#apply-email')?.value || 'your email';
+                    navigateTo('applySuccess');
+                });
+                
+                // --- E-commerce ---
+                root.querySelector('[data-action="add-to-cart"]')?.addEventListener('click', (e) => {
+                    const product = db.product;
+                    addToCart({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+                });
+                root.querySelectorAll('[data-action="remove-from-cart"]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        removeFromCart(e.currentTarget.dataset.id);
+                    });
+                });
+                root.querySelector('.sim-btn[data-view="checkout"]')?.addEventListener('click', () => {
+                    navigateTo('checkout');
+                });
+                root.querySelector('[data-action="place-order"]')?.addEventListener('click', () => {
+                    simState.cart = []; // Empty the cart
+                    navigateTo('orderSuccess');
+                });
+            };
+
+            // --- 8. MAIN RENDER FUNCTION ---
+            
+            const renderSimulation = () => {
+                const root = document.getElementById('simulation-root');
+                if (!root) { console.error('Simulation root not found!'); return; }
+                
+                let contentHTML = '';
+                
+                switch(simState.currentView) {
+                    case 'home': contentHTML = getSimHomeHTML(); break;
+                    case 'bookCall': contentHTML = getSimBookCallHTML(); break;
+                    case 'apply': contentHTML = getSimApplyHTML(); break;
+                    case 'productDetail': contentHTML = getSimProductDetailHTML(); break;
+                    case 'cart': contentHTML = getSimCartHTML(); break;
+                    case 'checkout': contentHTML = getSimCheckoutHTML(); break;
+                    case 'bookSuccess': contentHTML = getSimSuccessHTML('bookSuccess'); break;
+                    case 'applySuccess': contentHTML = getSimSuccessHTML('applySuccess'); break;
+                    case 'orderSuccess': contentHTML = getSimSuccessHTML('orderSuccess'); break;
+                    default: contentHTML = getSimHomeHTML();
+                }
+                
+                const navbarHTML = getSimNavbarHTML();
+                const footerHTML = getSimFooterHTML();
+                
+                root.innerHTML = navbarHTML + contentHTML + footerHTML;
+                
+                attachSimEventListeners();
+            };
+            
+            // --- 9. INITIALIZE ---
+            
+            console.log('Initializing The Her Method Simulation...');
+            renderSimulation(); // Initial render on page load
+            
+        });
+    </script>
+
+</body>
+</html>
